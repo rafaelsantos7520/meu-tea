@@ -44,6 +44,9 @@
                 <a href="{{ route('admin.users.index') }}" class="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-bold {{ request()->routeIs('admin.users.*') ? 'bg-[#E8F1FC] text-[#004D99]' : 'text-slate-600 hover:bg-slate-50' }}">
                     Usuários cadastrados
                 </a>
+                <a href="{{ route('admin.notifications.index') }}" class="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-bold {{ request()->routeIs('admin.notifications.*') ? 'bg-[#E8F1FC] text-[#004D99]' : 'text-slate-600 hover:bg-slate-50' }}">
+                    Notificações
+                </a>
 
                 <div class="my-3 border-t border-slate-100 pt-3">
                     <a href="/" target="_blank" class="block rounded-xl px-3 py-2 text-xs font-bold text-slate-500 hover:bg-slate-50 hover:text-slate-800">

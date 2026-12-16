@@ -43,4 +43,8 @@ return [
         'client_id' => env('APPLE_OAUTH_CLIENT_ID'),
     ],
 
+    'cron' => [
+        'secret' => env('CRON_SECRET'),
+    ],
+
 ];

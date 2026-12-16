@@ -5,7 +5,10 @@ namespace App\Console\Commands;
 use App\Enums\NotificationType;
 use App\Models\AppNotification;
 use App\Models\Appointment;
+use App\Models\DeviceToken;
 use App\Models\Medication;
+use App\Services\AppCache;
+use App\Services\ExpoPushService;
 use Carbon\CarbonImmutable;
 use Illuminate\Console\Command;
 
@@ -15,20 +18,20 @@ class DispatchRemindersCommand extends Command
 
     protected $description = 'Gera lembretes de compromissos e medicações para os responsáveis.';
 
-    public function handle(): int
+    public function handle(ExpoPushService $expoPush): int
     {
         $now = CarbonImmutable::now();
         $createdCount = 0;
 
-        $createdCount += $this->dispatchAppointmentReminders($now);
-        $createdCount += $this->dispatchMedicationReminders($now);
+        $createdCount += $this->dispatchAppointmentReminders($now, $expoPush);
+        $createdCount += $this->dispatchMedicationReminders($now, $expoPush);
 
         $this->info("Lembretes gerados: {$createdCount}");
 
         return self::SUCCESS;
     }
 
-    private function dispatchAppointmentReminders(CarbonImmutable $now): int
+    private function dispatchAppointmentReminders(CarbonImmutable $now, ExpoPushService $expoPush): int
     {
         $today = $now->toDateString();
         $dayOfWeek = $now->dayOfWeek;
@@ -73,7 +76,7 @@ class DispatchRemindersCommand extends Command
                 continue;
             }
 
-            AppNotification::query()->create([
+            $notification = AppNotification::query()->create([
                 'user_id' => $appointment->child->user_id,
                 'child_id' => $appointment->child_id,
                 'type' => NotificationType::AppointmentReminder,
@@ -86,13 +89,17 @@ class DispatchRemindersCommand extends Command
                 ],
             ]);
 
+            AppCache::invalidateChild($appointment->child_id);
+            $tokens = DeviceToken::query()->where('user_id', $appointment->child->user_id)->pluck('token')->all();
+            $expoPush->sendToTokens($tokens, $notification->title, $notification->body, $notification->data ?? []);
+
             $created++;
         }
 
         return $created;
     }
 
-    private function dispatchMedicationReminders(CarbonImmutable $now): int
+    private function dispatchMedicationReminders(CarbonImmutable $now, ExpoPushService $expoPush): int
     {
         $today = $now->toDateString();
         $currentTime = $now->format('H:i');
@@ -119,7 +126,7 @@ class DispatchRemindersCommand extends Command
 
             $bodyParts = array_filter([$medication->dosage, $medication->instructions]);
 
-            AppNotification::query()->create([
+            $notification = AppNotification::query()->create([
                 'user_id' => $medication->child->user_id,
                 'child_id' => $medication->child_id,
                 'type' => NotificationType::MedicationReminder,
@@ -131,6 +138,10 @@ class DispatchRemindersCommand extends Command
                     'dose_date' => $today,
                 ],
             ]);
+
+            AppCache::invalidateChild($medication->child_id);
+            $tokens = DeviceToken::query()->where('user_id', $medication->child->user_id)->pluck('token')->all();
+            $expoPush->sendToTokens($tokens, $notification->title, $notification->body, $notification->data ?? []);
 
             $created++;
         }

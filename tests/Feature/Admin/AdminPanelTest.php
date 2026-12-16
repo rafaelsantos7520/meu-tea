@@ -3,10 +3,14 @@
 namespace Tests\Feature\Admin;
 
 use App\Enums\ArticleTopic;
+use App\Enums\NotificationType;
+use App\Models\AppNotification;
 use App\Models\Article;
 use App\Models\Child;
+use App\Models\DeviceToken;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
 
 class AdminPanelTest extends TestCase
@@ -124,5 +128,54 @@ class AdminPanelTest extends TestCase
             ->assertSuccessful();
 
         $this->assertTrue($user->fresh()->is_admin);
+    }
+
+    public function test_admin_can_broadcast_notification_and_send_expo_push(): void
+    {
+        Http::fake([
+            'https://exp.host/--/api/v2/push/send' => Http::response(['data' => [['status' => 'ok']]], 200),
+        ]);
+
+        $admin = User::factory()->create();
+        $admin->forceFill(['is_admin' => true])->save();
+
+        $guardian = User::factory()->create();
+        DeviceToken::query()->create([
+            'user_id' => $guardian->id,
+            'platform' => 'android',
+            'token' => 'ExponentPushToken[test-token-123]',
+        ]);
+
+        $this->actingAs($admin)
+            ->post('/admin/notifications/broadcast', [
+                'title' => 'Aviso importante',
+                'body' => 'Confira as novidades do aplicativo.',
+                'send_push' => '1',
+            ])
+            ->assertRedirect('/admin/notifications');
+
+        $this->assertDatabaseHas('app_notifications', [
+            'user_id' => $guardian->id,
+            'type' => NotificationType::AdminBroadcast->value,
+            'title' => 'Aviso importante',
+        ]);
+
+        Http::assertSent(fn ($request) => $request->url() === 'https://exp.host/--/api/v2/push/send'
+            && $request->data()[0]['to'] === 'ExponentPushToken[test-token-123]');
+    }
+
+    public function test_internal_dispatch_reminders_endpoint_requires_valid_cron_secret(): void
+    {
+        config()->set('services.cron.secret', 'my-secret-123');
+
+        $this->postJson('/api/v1/internal/dispatch-reminders')
+            ->assertUnauthorized();
+
+        $this->postJson('/api/v1/internal/dispatch-reminders', [], ['X-Cron-Secret' => 'wrong'])
+            ->assertUnauthorized();
+
+        $this->postJson('/api/v1/internal/dispatch-reminders', [], ['X-Cron-Secret' => 'my-secret-123'])
+            ->assertOk()
+            ->assertJson(['ok' => true]);
     }
 }
