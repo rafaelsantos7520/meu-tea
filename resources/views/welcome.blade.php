@@ -3,12 +3,12 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Meu Mundo TEA — A rotina, saúde e evolução do seu filho em um só lugar</title>
-    <meta name="description" content="Aplicativo para famílias e cuidadores de crianças no espectro autista organizarem terapias, medicações, exames e conquistas diárias.">
+    <title>Meu Mundo TEA — Cuidado, rotina e acolhimento em um só lugar</title>
+    <meta name="description" content="Aplicativo criado para mães, pais e cuidadores de crianças no espectro autista organizarem terapias, medicações, exames e conquistas diárias com leveza.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Outfit:wght@600;700&family=Red+Hat+Mono:wght@500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
         @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -18,22 +18,18 @@
 
     <style>
         :root {
-            --tea-primary: #004D99;
-            --tea-primary-container: #1565C0;
-            --tea-secondary: #006A61;
-            --tea-secondary-soft: #9FF2E5;
-            --tea-bg: #F9F9FF;
-            --tea-surface-low: #F2F3FB;
-            --tea-surface-lowest: #FFFFFF;
-            --tea-ink: #191C21;
-            --tea-ink-muted: #424752;
-            --tea-outline: #C2C6D4;
-            --tea-blue: #0D5BB5;
-            --tea-blue-soft: #E8F1FC;
-            --tea-green: #0F7B4F;
-            --tea-green-soft: #E4F5EC;
-            --tea-yellow: #9A5B00;
-            --tea-yellow-soft: #FEF4DC;
+            --bg-ivory: #FAF8F4;
+            --bg-cream: #F3EFE7;
+            --bg-night: #0B1D33;
+            --ink-main: #141923;
+            --ink-soft: #4B5565;
+            --ocean: #0B4F9C;
+            --ocean-soft: #DCEAFF;
+            --sage: #0C6E63;
+            --sage-soft: #D7F2EB;
+            --amber: #A65A17;
+            --amber-soft: #FBEBD7;
+            --line: rgba(20, 25, 35, 0.10);
         }
 
         html {
@@ -41,48 +37,58 @@
         }
 
         body {
-            font-family: 'Lato', ui-sans-serif, system-ui, sans-serif;
-            background-color: var(--tea-bg);
-            color: var(--tea-ink);
+            font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+            background-color: var(--bg-ivory);
+            color: var(--ink-main);
             overflow-x: hidden;
         }
 
-        h1, h2, h3, h4, .font-display {
-            font-family: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+        .font-serif-editorial {
+            font-family: 'Instrument Serif', Georgia, serif;
         }
 
-        .font-mono-label {
-            font-family: 'Red Hat Mono', ui-monospace, monospace;
+        .font-mono-meta {
+            font-family: 'JetBrains Mono', ui-monospace, monospace;
         }
 
-        /* Animations */
-        @keyframes floatSlow {
-            0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-10px) rotate(1deg); }
+        /* Subtle grain overlay for tactile editorial feel */
+        .bg-editorial-mesh {
+            background-image:
+                radial-gradient(at 12% 8%, rgba(220, 234, 255, 0.72) 0px, transparent 48%),
+                radial-gradient(at 88% 12%, rgba(215, 242, 235, 0.65) 0px, transparent 45%),
+                radial-gradient(at 52% 90%, rgba(251, 235, 215, 0.5) 0px, transparent 50%);
         }
 
-        @keyframes floatReverse {
+        /* Entrance & ambient motion */
+        @keyframes heroRise {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes floatGentle {
             0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(8px); }
+            50% { transform: translateY(-7px); }
         }
 
-        @keyframes progressFill {
-            from { width: 0%; }
-            to { width: 100%; }
-        }
+        .hero-stagger-1 { animation: heroRise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+        .hero-stagger-2 { animation: heroRise 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both; }
+        .hero-stagger-3 { animation: heroRise 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both; }
+        .hero-stagger-4 { animation: heroRise 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both; }
 
-        .animate-float-slow {
-            animation: floatSlow 7s ease-in-out infinite;
-        }
-
-        .animate-float-reverse {
-            animation: floatReverse 6s ease-in-out infinite;
+        .float-gentle {
+            animation: floatGentle 6.5s ease-in-out infinite;
         }
 
         .reveal {
             opacity: 0;
-            transform: translateY(24px);
-            transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+            transform: translateY(26px);
+            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .reveal.is-visible {
@@ -90,131 +96,101 @@
             transform: translateY(0);
         }
 
-        .phone-screen-img {
-            transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        .store-btn {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
 
-        .tour-progress-active {
-            animation: progressFill 4.5s linear forwards;
+        .bento-card {
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
         }
 
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
+        .bento-card:hover {
+            transform: translateY(-3px);
         }
 
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
-            .animate-float-slow, .animate-float-reverse, .tour-progress-active { animation: none !important; }
-            .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+            .hero-stagger-1, .hero-stagger-2, .hero-stagger-3, .hero-stagger-4, .float-gentle {
+                animation: none !important;
+                opacity: 1 !important;
+                transform: none !important;
+            }
+            .reveal {
+                opacity: 1 !important;
+                transform: none !important;
+                transition: none !important;
+            }
         }
     </style>
 </head>
-<body class="antialiased selection:bg-[#004D99] selection:text-white">
-    <!-- Header -->
-    <header class="sticky top-0 z-40 border-b border-[#C2C6D4]/45 bg-[#F9F9FF]/85 backdrop-blur-lg">
-        <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+<body class="antialiased selection:bg-[#0B4F9C] selection:text-white">
+    <!-- Minimal Editorial Header -->
+    <header class="sticky top-0 z-40 border-b border-[#141923]/[0.07] bg-[#FAF8F4]/85 backdrop-blur-xl">
+        <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
             <a href="/" class="flex items-center gap-3">
-                <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#004D99] to-[#1565C0] text-white shadow-sm shadow-[#004D99]/25">
-                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+                <span class="flex h-9 w-9 items-center justify-center rounded-full bg-[#0B4F9C] text-white">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 21c-4.5-3.2-8-6.5-8-10.5A4.5 4.5 0 0 1 12 7.2a4.5 4.5 0 0 1 8 3.3c0 4-3.5 7.3-8 10.5Z"/>
                     </svg>
                 </span>
-                <div>
-                    <span class="font-display block text-lg font-bold leading-tight text-[#191C21]">Meu Mundo TEA</span>
-                    <span class="block text-xs text-[#424752]">Cuidado e rotina sem sobrecarga</span>
-                </div>
+                <span class="text-base font-extrabold tracking-tight text-[#141923]">Meu Mundo TEA</span>
             </a>
 
-            <nav class="hidden items-center gap-7 text-sm font-bold text-[#424752] md:flex">
-                <a href="#telas" class="transition hover:text-[#004D99]">O app por dentro</a>
-                <a href="#funcionalidades" class="transition hover:text-[#004D99]">Funcionalidades</a>
-                <a href="#proposito" class="transition hover:text-[#004D99]">Para quem é</a>
-                <a href="#baixar" class="transition hover:text-[#004D99]">Baixar</a>
+            <nav class="hidden items-center gap-8 text-sm font-medium text-[#4B5565] md:flex">
+                <a href="#rotina" class="transition hover:text-[#141923]">Como funciona</a>
+                <a href="#proposito" class="transition hover:text-[#141923]">Nossa missão</a>
+                <a href="#baixar" class="transition hover:text-[#141923]">Lançamento</a>
             </nav>
 
-            <div class="flex items-center gap-3">
-                <a href="/up" class="inline-flex items-center gap-2 rounded-full border border-[#0F7B4F]/20 bg-[#E4F5EC] px-3 py-1.5 text-xs font-bold text-[#0F7B4F] transition hover:bg-[#d3efe0]">
-                    <span class="relative flex h-2 w-2">
-                        <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#0F7B4F] opacity-75"></span>
-                        <span class="relative inline-flex h-2 w-2 rounded-full bg-[#0F7B4F]"></span>
-                    </span>
-                    API Online
-                </a>
-            </div>
+            <a href="/up" class="inline-flex items-center gap-2 rounded-full border border-[#0C6E63]/20 bg-[#D7F2EB]/70 px-3.5 py-1.5 text-xs font-semibold text-[#0C6E63] transition hover:bg-[#D7F2EB]">
+                <span class="relative flex h-2 w-2">
+                    <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#0C6E63] opacity-70"></span>
+                    <span class="relative inline-flex h-2 w-2 rounded-full bg-[#0C6E63]"></span>
+                </span>
+                API ativa
+            </a>
         </div>
     </header>
 
     <main>
-        <!-- Hero -->
-        <section class="relative overflow-hidden pb-16 pt-10 sm:pb-20 sm:pt-14 lg:pb-24 lg:pt-20">
-            <!-- Ambient background blobs -->
-            <div class="pointer-events-none absolute -left-24 -top-24 -z-10 h-96 w-96 rounded-full bg-[#DAE5FF]/60 blur-3xl"></div>
-            <div class="pointer-events-none absolute -right-24 top-16 -z-10 h-96 w-96 rounded-full bg-[#9FF2E5]/35 blur-3xl"></div>
-
-            <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-                <!-- Left Copy -->
-                <div class="lg:col-span-7">
-                    <div class="inline-flex items-center gap-2 rounded-full border border-[#0D5BB5]/15 bg-[#E8F1FC] px-3.5 py-1.5 text-xs font-bold text-[#0D5BB5]">
-                        <span class="h-1.5 w-1.5 rounded-full bg-[#0D5BB5]"></span>
-                        Apoio diário para famílias no espectro autista
+        <!-- HERO: Full Editorial + Live Interactive Day-in-the-Life Canvas -->
+        <section class="bg-editorial-mesh relative pb-20 pt-12 sm:pb-28 sm:pt-16 lg:pb-32 lg:pt-20">
+            <div class="mx-auto grid max-w-6xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-12">
+                <!-- Left Editorial Column -->
+                <div class="lg:col-span-6">
+                    <div class="hero-stagger-1 inline-flex items-center gap-2.5 rounded-full border border-[#141923]/10 bg-white/80 px-3.5 py-1.5 text-xs font-semibold text-[#4B5565] shadow-xs backdrop-blur-sm">
+                        <span class="h-1.5 w-1.5 rounded-full bg-[#0B4F9C]"></span>
+                        Feito para famílias no espectro autista
                     </div>
 
-                    <h1 class="mt-5 text-3xl font-bold tracking-tight text-[#191C21] sm:text-5xl sm:leading-[1.1]">
-                        A rotina, a saúde e a evolução do seu filho em um só lugar.
+                    <h1 class="hero-stagger-2 mt-6 text-4xl font-extrabold leading-[1.06] tracking-tight text-[#141923] sm:text-5xl lg:text-[3.5rem]">
+                        Cuidar de quem você ama
+                        <span class="font-serif-editorial block font-normal italic text-[#0B4F9C] sm:text-[3.75rem] lg:text-[4.15rem]">
+                            sem carregar tudo sozinho.
+                        </span>
                     </h1>
 
-                    <p class="mt-5 max-w-2xl text-base leading-relaxed text-[#424752] sm:text-lg">
-                        O <strong class="text-[#191C21]">Meu Mundo TEA</strong> ajuda mães, pais e cuidadores a organizar
-                        terapias, acompanhar medicações, guardar exames e registrar conquistas diárias — com calma,
-                        clareza e tudo sempre à mão.
+                    <p class="hero-stagger-3 mt-6 max-w-xl text-base leading-relaxed text-[#4B5565] sm:text-lg">
+                        O <strong class="font-semibold text-[#141923]">Meu Mundo TEA</strong> reúne terapias, horários de
+                        medicação, exames e pequenas conquistas diárias em um espaço calmo, desenhado para aliviar a
+                        sobrecarga de mães, pais e cuidadores.
                     </p>
 
-                    <!-- Interactive Tour Controls -->
-                    <div class="mt-7 rounded-2xl border border-[#C2C6D4]/60 bg-[#FFFFFF]/80 p-3.5 shadow-sm backdrop-blur-sm">
-                        <div class="flex items-center justify-between px-1 pb-2.5">
-                            <span class="font-mono-label text-[11px] uppercase tracking-wider text-[#424752]">
-                                Tour interativo do app
-                            </span>
-                            <span id="tour-step-label" class="text-xs font-bold text-[#004D99]">1 / 4 • Tela Inicial</span>
-                        </div>
-                        <div class="grid grid-cols-2 gap-2 sm:grid-cols-4" role="tablist" aria-label="Telas do aplicativo">
-                            <button type="button" data-tour-index="0" class="tour-tab rounded-xl px-3 py-2 text-left text-xs font-bold transition bg-[#004D99] text-white shadow-sm">
-                                Início
-                            </button>
-                            <button type="button" data-tour-index="1" class="tour-tab rounded-xl px-3 py-2 text-left text-xs font-bold transition bg-[#F2F3FB] text-[#424752] hover:bg-[#E8F1FC] hover:text-[#0D5BB5]">
-                                Agenda
-                            </button>
-                            <button type="button" data-tour-index="2" class="tour-tab rounded-xl px-3 py-2 text-left text-xs font-bold transition bg-[#F2F3FB] text-[#424752] hover:bg-[#E8F1FC] hover:text-[#0D5BB5]">
-                                Saúde
-                            </button>
-                            <button type="button" data-tour-index="3" class="tour-tab rounded-xl px-3 py-2 text-left text-xs font-bold transition bg-[#F2F3FB] text-[#424752] hover:bg-[#E8F1FC] hover:text-[#0D5BB5]">
-                                Notícias TEA
-                            </button>
-                        </div>
-                        <div class="mt-2.5 h-1 w-full overflow-hidden rounded-full bg-[#E1E2EA]">
-                            <div id="tour-progress-bar" class="h-full rounded-full bg-[#004D99] tour-progress-active"></div>
-                        </div>
-                    </div>
-
-                    <!-- Store Buttons (Em breve) -->
-                    <div class="mt-7 flex flex-wrap items-center gap-4">
+                    <!-- Store Badges (Coming Soon — Non-functional) -->
+                    <div class="hero-stagger-3 mt-9 flex flex-wrap items-center gap-3.5">
                         <button
                             type="button"
                             disabled
                             aria-disabled="true"
                             title="Em breve na Google Play"
-                            class="inline-flex min-h-[56px] cursor-not-allowed items-center gap-3.5 rounded-2xl border border-[#C2C6D4] bg-[#FFFFFF] px-5 py-3 text-left opacity-80 shadow-sm"
+                            class="store-btn group inline-flex min-h-[58px] cursor-not-allowed items-center gap-3.5 rounded-2xl bg-[#141923] px-5 py-3 text-left text-white/95 opacity-85 shadow-lg shadow-[#141923]/10"
                         >
-                            <svg class="h-7 w-7 shrink-0 text-[#424752]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <svg class="h-6 w-6 shrink-0 text-[#D7F2EB]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                                 <path d="M3.609 1.814L13.792 12 3.61 22.186a2.37 2.37 0 0 1-.497-1.464V3.278c0-.558.191-1.07.496-1.464zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/>
                             </svg>
                             <div>
-                                <span class="block text-[11px] font-bold uppercase tracking-wider text-[#0D5BB5]">Em breve no</span>
-                                <span class="font-display block text-base font-bold leading-tight text-[#191C21]">Google Play</span>
+                                <span class="block text-[10px] font-semibold uppercase tracking-widest text-white/60">Em breve no</span>
+                                <span class="block text-[15px] font-bold leading-tight">Google Play</span>
                             </div>
                         </button>
 
@@ -223,232 +199,294 @@
                             disabled
                             aria-disabled="true"
                             title="Em breve na App Store"
-                            class="inline-flex min-h-[56px] cursor-not-allowed items-center gap-3.5 rounded-2xl border border-[#C2C6D4] bg-[#FFFFFF] px-5 py-3 text-left opacity-80 shadow-sm"
+                            class="store-btn group inline-flex min-h-[58px] cursor-not-allowed items-center gap-3.5 rounded-2xl border border-[#141923]/15 bg-white px-5 py-3 text-left text-[#141923] opacity-85 shadow-sm"
                         >
-                            <svg class="h-7 w-7 shrink-0 text-[#424752]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <svg class="h-6 w-6 shrink-0 text-[#141923]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                                 <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.67-.81 1.12-1.94 1-3.08-.96.04-2.13.64-2.82 1.45-.61.71-1.15 1.86-1 2.97 1.07.08 2.15-.53 2.82-1.34z"/>
                             </svg>
                             <div>
-                                <span class="block text-[11px] font-bold uppercase tracking-wider text-[#006A61]">Em breve na</span>
-                                <span class="font-display block text-base font-bold leading-tight text-[#191C21]">App Store</span>
+                                <span class="block text-[10px] font-semibold uppercase tracking-widest text-[#4B5565]">Em breve na</span>
+                                <span class="block text-[15px] font-bold leading-tight">App Store</span>
                             </div>
                         </button>
                     </div>
+
+                    <p class="hero-stagger-3 mt-4 text-xs text-[#4B5565]">
+                        Download gratuito em preparação para Android e iOS. Experimente a prévia interativa ao lado.
+                    </p>
                 </div>
 
-                <!-- Right: Real App Phone Showcase -->
-                <div class="relative lg:col-span-5">
-                    <!-- Floating pill top-left -->
-                    <div class="animate-float-reverse absolute -left-2 top-8 z-20 hidden rounded-2xl border border-[#C2C6D4]/70 bg-[#FFFFFF]/95 px-3.5 py-2.5 shadow-lg shadow-[#004D99]/10 backdrop-blur-sm sm:flex sm:items-center sm:gap-2.5">
-                        <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-[#E4F5EC] text-[#0F7B4F]">
-                            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M20 6 9 17l-5-5"/>
-                            </svg>
-                        </span>
-                        <div>
-                            <span class="block text-xs font-bold text-[#191C21]">Telas reais do app</span>
-                            <span class="block text-[11px] text-[#424752]">Android &amp; iOS</span>
+                <!-- Right Column: Live Interactive Care Workspace (No Screenshots!) -->
+                <div class="hero-stagger-4 relative lg:col-span-6">
+                    <div class="relative mx-auto max-w-lg rounded-[32px] border border-[#141923]/[0.08] bg-white/90 p-5 shadow-2xl shadow-[#0B4F9C]/[0.08] backdrop-blur-md sm:p-6">
+                        <!-- Top bar inside interactive preview -->
+                        <div class="flex items-center justify-between border-b border-[#141923]/[0.06] pb-4">
+                            <div>
+                                <p class="font-mono-meta text-[11px] uppercase tracking-wider text-[#4B5565]">Rotina de hoje</p>
+                                <h2 class="mt-0.5 text-lg font-bold text-[#141923]">Acompanhamento do Leo</h2>
+                            </div>
+                            <span class="rounded-full bg-[#DCEAFF] px-3 py-1 text-xs font-bold text-[#0B4F9C]">
+                                Nível 1 • 6 anos
+                            </span>
                         </div>
-                    </div>
 
-                    <!-- Phone Frame -->
-                    <div class="animate-float-slow mx-auto w-[285px] sm:w-[310px]">
-                        <div class="relative rounded-[42px] border-[8px] border-[#191C21] bg-[#191C21] p-1.5 shadow-2xl shadow-[#004D99]/25">
-                            <!-- Notch / Speaker -->
-                            <div class="mx-auto mb-1.5 h-4 w-24 rounded-full bg-[#0f1115]"></div>
+                        <!-- Interactive Medication Doses -->
+                        <div class="mt-5">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold uppercase tracking-wider text-[#0C6E63]">Medicações do dia</span>
+                                <span id="dose-counter" class="font-mono-meta text-xs font-semibold text-[#0C6E63]">1 de 2 tomadas</span>
+                            </div>
 
-                            <div class="relative aspect-[9/19.2] w-full overflow-hidden rounded-[30px] bg-[#F9F9FF]">
-                                <img
-                                    id="hero-phone-img"
-                                    src="/images/app/inicio_1.jpg"
-                                    alt="Tela inicial do aplicativo Meu Mundo TEA"
-                                    class="phone-screen-img h-full w-full object-cover object-top"
-                                />
+                            <div class="mt-2.5 space-y-2.5">
+                                <button
+                                    type="button"
+                                    data-dose-btn
+                                    data-checked="true"
+                                    class="dose-item flex w-full items-center justify-between rounded-2xl border border-[#0C6E63]/25 bg-[#D7F2EB]/45 px-4 py-3 text-left transition hover:bg-[#D7F2EB]/70"
+                                >
+                                    <div class="flex items-center gap-3">
+                                        <span class="dose-check flex h-6 w-6 items-center justify-center rounded-full bg-[#0C6E63] text-white transition">
+                                            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                                        </span>
+                                        <div>
+                                            <p class="text-sm font-bold text-[#141923]">Vitamina D3 • 5 gotas</p>
+                                            <p class="text-xs text-[#4B5565]">08:00 • Após o café da manhã</p>
+                                        </div>
+                                    </div>
+                                    <span class="dose-badge rounded-full bg-[#0C6E63]/15 px-2.5 py-0.5 text-[11px] font-bold text-[#0C6E63]">Tomada</span>
+                                </button>
+
+                                <button
+                                    type="button"
+                                    data-dose-btn
+                                    data-checked="false"
+                                    class="dose-item flex w-full items-center justify-between rounded-2xl border border-[#141923]/10 bg-[#FAF8F4] px-4 py-3 text-left transition hover:border-[#0B4F9C]/35 hover:bg-[#DCEAFF]/30"
+                                >
+                                    <div class="flex items-center gap-3">
+                                        <span class="dose-check flex h-6 w-6 items-center justify-center rounded-full border-2 border-[#141923]/25 bg-white text-transparent transition">
+                                            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                                        </span>
+                                        <div>
+                                            <p class="text-sm font-bold text-[#141923]">Risperidona • 0,5 ml</p>
+                                            <p class="text-xs text-[#4B5565]">20:00 • Toque para marcar</p>
+                                        </div>
+                                    </div>
+                                    <span class="dose-badge rounded-full bg-[#FBEBD7] px-2.5 py-0.5 text-[11px] font-bold text-[#A65A17]">Pendente</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Upcoming Therapy Card -->
+                        <div class="mt-5 rounded-2xl border border-[#0B4F9C]/15 bg-[#DCEAFF]/35 p-4">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold uppercase tracking-wider text-[#0B4F9C]">Próxima terapia</span>
+                                <span class="font-mono-meta text-xs font-semibold text-[#0B4F9C]">14:30</span>
+                            </div>
+                            <p class="mt-1.5 text-base font-bold text-[#141923]">Terapia Ocupacional — Integração Sensorial</p>
+                            <p class="mt-0.5 text-xs text-[#4B5565]">Dra. Camila Rocha • Lembrete silencioso 30 min antes</p>
+                        </div>
+
+                        <!-- Interactive Mood Check-in -->
+                        <div class="mt-5 border-t border-[#141923]/[0.06] pt-4">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold uppercase tracking-wider text-[#4B5565]">Como está o dia no diário?</span>
+                                <span id="mood-feedback" class="text-xs font-semibold text-[#0B4F9C]">Registrado: Tranquilo</span>
+                            </div>
+                            <div class="mt-2.5 flex flex-wrap gap-2">
+                                <button type="button" data-mood="Tranquilo" class="mood-chip rounded-full bg-[#0B4F9C] px-3.5 py-1.5 text-xs font-semibold text-white transition">Tranquilo</button>
+                                <button type="button" data-mood="Focado" class="mood-chip rounded-full bg-[#F3EFE7] px-3.5 py-1.5 text-xs font-semibold text-[#4B5565] transition hover:bg-[#DCEAFF] hover:text-[#0B4F9C]">Focado</button>
+                                <button type="button" data-mood="Sensível" class="mood-chip rounded-full bg-[#F3EFE7] px-3.5 py-1.5 text-xs font-semibold text-[#4B5565] transition hover:bg-[#FBEBD7] hover:text-[#A65A17]">Sensível</button>
+                                <button type="button" data-mood="Descansando" class="mood-chip rounded-full bg-[#F3EFE7] px-3.5 py-1.5 text-xs font-semibold text-[#4B5565] transition hover:bg-[#D7F2EB] hover:text-[#0C6E63]">Descansando</button>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Floating caption bottom-right -->
-                    <div class="mx-auto mt-4 max-w-xs rounded-2xl border border-[#C2C6D4]/60 bg-[#FFFFFF]/95 px-4 py-3 text-center shadow-md shadow-[#004D99]/5 lg:absolute lg:-bottom-2 lg:-right-2 lg:z-20 lg:mt-0 lg:text-left">
-                        <p id="tour-caption-title" class="font-display text-sm font-bold text-[#004D99]">Painel Diário (Início)</p>
-                        <p id="tour-caption-desc" class="mt-0.5 text-xs text-[#424752]">Visão rápida das próximas terapias, doses do dia e atalhos essenciais.</p>
+                    <!-- Subtle floating accent pill -->
+                    <div class="float-gentle pointer-events-none absolute -bottom-5 -left-3 hidden rounded-2xl border border-[#141923]/10 bg-white px-4 py-2.5 shadow-lg shadow-[#141923]/5 sm:block">
+                        <p class="text-xs font-bold text-[#141923]">Toque nos itens acima</p>
+                        <p class="text-[11px] text-[#4B5565]">Simulação viva da rotina no app</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Editorial Story + Nano Banana Illustration -->
-        <section id="proposito" class="border-y border-[#C2C6D4]/45 bg-[#FFFFFF] py-16 sm:py-20">
-            <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-                <div class="reveal lg:col-span-6">
-                    <div class="overflow-hidden rounded-3xl border border-[#C2C6D4]/60 bg-[#F9F9FF] shadow-lg shadow-[#004D99]/10">
-                        <img
-                            src="/images/hero-acolher.jpg"
-                            alt="Mãe e filho em um ambiente calmo e acolhedor montando blocos juntos"
-                            class="h-auto w-full object-cover"
-                            loading="lazy"
-                        />
-                    </div>
-                </div>
+        <!-- DARK CONTRAST EDITORIAL BAND: O porquê -->
+        <section id="proposito" class="relative overflow-hidden bg-[#0B1D33] py-20 text-[#FAF8F4] sm:py-28">
+            <div class="pointer-events-none absolute right-0 top-0 h-96 w-96 rounded-full bg-[#0B4F9C]/35 blur-3xl"></div>
+            <div class="pointer-events-none absolute bottom-0 left-0 h-80 w-80 rounded-full bg-[#0C6E63]/25 blur-3xl"></div>
 
-                <div class="reveal lg:col-span-6">
-                    <span class="inline-flex rounded-full bg-[#9FF2E5]/60 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#006A61]">
-                        Por que criamos o Meu Mundo TEA
-                    </span>
-                    <h2 class="mt-3 text-2xl font-bold text-[#191C21] sm:text-3xl">
-                        Menos sobrecarga mental, mais presença com quem você ama
+            <div class="mx-auto max-w-6xl px-5 sm:px-8">
+                <div class="reveal max-w-3xl">
+                    <span class="font-mono-meta text-xs uppercase tracking-widest text-[#9FF2E5]">Nossa missão</span>
+                    <h2 class="mt-4 text-3xl font-bold leading-tight sm:text-5xl">
+                        Entre terapias, receitas, alergias e horários, a mente de quem cuida
+                        <span class="font-serif-editorial font-normal italic text-[#9FF2E5]">nunca descansa.</span>
                     </h2>
-                    <p class="mt-4 text-base leading-relaxed text-[#424752]">
-                        Quem cuida de uma criança no espectro autista lida diariamente com fonoaudiologia, terapia
-                        ocupacional, psicologia, receitas médicas, alergias e horários de medicação — quase sempre
-                        espalhados em papéis e conversas de WhatsApp.
+                    <p class="mt-5 text-base leading-relaxed text-[#CBD7E6] sm:text-lg">
+                        Criamos o Meu Mundo TEA para tirar informações vitais de papéis soltos e grupos de mensagens —
+                        entregando previsibilidade, memória compartilhada e paz no dia a dia.
                     </p>
-                    <p class="mt-3 text-base leading-relaxed text-[#424752]">
-                        O <strong class="text-[#191C21]">Meu Mundo TEA</strong> reúne tudo em um só espaço seguro,
-                        com cores suaves e organização pensada para aliviar a rotina da família.
-                    </p>
-
-                    <div class="mt-6 grid grid-cols-2 gap-3.5">
-                        <div class="rounded-2xl bg-[#F2F3FB] p-4">
-                            <p class="font-display text-base font-bold text-[#004D99]">Perfil completo</p>
-                            <p class="mt-1 text-xs text-[#424752]">Nível de suporte, alergias e dados rápidos para consultas.</p>
-                        </div>
-                        <div class="rounded-2xl bg-[#F2F3FB] p-4">
-                            <p class="font-display text-base font-bold text-[#006A61]">Diário e marcos</p>
-                            <p class="mt-1 text-xs text-[#424752]">Registre conquistas, sono e observações para os terapeutas.</p>
-                        </div>
-                    </div>
                 </div>
-            </div>
-        </section>
 
-        <!-- Real Screens Gallery -->
-        <section id="telas" class="bg-[#F2F3FB] py-16 sm:py-20">
-            <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-                <div class="reveal flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-                    <div class="max-w-2xl">
-                        <span class="text-xs font-bold uppercase tracking-wider text-[#004D99]">O app na prática</span>
-                        <h2 class="mt-2 text-2xl font-bold text-[#191C21] sm:text-3xl">
-                            Conheça as telas reais do Meu Mundo TEA
-                        </h2>
-                        <p class="mt-2 text-base text-[#424752]">
-                            Cada tela foi desenhada para ser clara, acolhedora e rápida de usar no dia a dia.
+                <div class="mt-14 grid gap-8 border-t border-white/15 pt-10 md:grid-cols-3">
+                    <div class="reveal">
+                        <span class="font-mono-meta text-xs text-[#9FF2E5]">01</span>
+                        <h3 class="mt-3 text-xl font-bold text-white">Previsibilidade gentil</h3>
+                        <p class="mt-2.5 text-sm leading-relaxed text-[#CBD7E6]">
+                            Lembretes calmos antes de cada terapia ou dose de medicação, sem alertas barulhentos ou telas confusas.
+                        </p>
+                    </div>
+                    <div class="reveal">
+                        <span class="font-mono-meta text-xs text-[#9FF2E5]">02</span>
+                        <h3 class="mt-3 text-xl font-bold text-white">Histórico sempre pronto</h3>
+                        <p class="mt-2.5 text-sm leading-relaxed text-[#CBD7E6]">
+                            Chegue em qualquer consulta com laudos, alergias, peso, altura e observações do diário organizados em segundos.
+                        </p>
+                    </div>
+                    <div class="reveal">
+                        <span class="font-mono-meta text-xs text-[#9FF2E5]">03</span>
+                        <h3 class="mt-3 text-xl font-bold text-white">Informação confiável</h3>
+                        <p class="mt-2.5 text-sm leading-relaxed text-[#CBD7E6]">
+                            Artigos selecionados sobre terapias, direitos e rotina no espectro autista, sem ruído nem desinformação.
                         </p>
                     </div>
                 </div>
-
-                <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                    <figure class="reveal group rounded-3xl border border-[#C2C6D4]/60 bg-[#FFFFFF] p-4 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-md">
-                        <div class="overflow-hidden rounded-2xl border border-[#E1E2EA] bg-[#F9F9FF]">
-                            <img src="/images/app/inicio_1.jpg" alt="Tela inicial do app Meu Mundo TEA" class="aspect-[9/17] w-full object-cover object-top transition duration-500 group-hover:scale-[1.02]" loading="lazy" />
-                        </div>
-                        <figcaption class="mt-3.5">
-                            <span class="inline-block rounded-full bg-[#E8F1FC] px-2.5 py-0.5 text-[11px] font-bold text-[#0D5BB5]">Início</span>
-                            <p class="mt-1.5 font-display text-base font-bold text-[#191C21]">Resumo do dia</p>
-                            <p class="mt-1 text-xs leading-relaxed text-[#424752]">Próximos compromissos, medicações e visão geral da criança.</p>
-                        </figcaption>
-                    </figure>
-
-                    <figure class="reveal group rounded-3xl border border-[#C2C6D4]/60 bg-[#FFFFFF] p-4 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-md">
-                        <div class="overflow-hidden rounded-2xl border border-[#E1E2EA] bg-[#F9F9FF]">
-                            <img src="/images/app/agenda_1.jpg" alt="Tela de agenda de terapias e lembretes" class="aspect-[9/17] w-full object-cover object-top transition duration-500 group-hover:scale-[1.02]" loading="lazy" />
-                        </div>
-                        <figcaption class="mt-3.5">
-                            <span class="inline-block rounded-full bg-[#E8F1FC] px-2.5 py-0.5 text-[11px] font-bold text-[#0D5BB5]">Agenda</span>
-                            <p class="mt-1.5 font-display text-base font-bold text-[#191C21]">Terapias e consultas</p>
-                            <p class="mt-1 text-xs leading-relaxed text-[#424752]">Calendário claro com lembretes tranquilos para cada sessão.</p>
-                        </figcaption>
-                    </figure>
-
-                    <figure class="reveal group rounded-3xl border border-[#C2C6D4]/60 bg-[#FFFFFF] p-4 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-md">
-                        <div class="overflow-hidden rounded-2xl border border-[#E1E2EA] bg-[#F9F9FF]">
-                            <img src="/images/app/onboarding_2.jpg" alt="Módulo de saúde, exames e evolução" class="aspect-[9/17] w-full object-cover object-top transition duration-500 group-hover:scale-[1.02]" loading="lazy" />
-                        </div>
-                        <figcaption class="mt-3.5">
-                            <span class="inline-block rounded-full bg-[#E4F5EC] px-2.5 py-0.5 text-[11px] font-bold text-[#0F7B4F]">Saúde</span>
-                            <p class="mt-1.5 font-display text-base font-bold text-[#191C21]">Medicações e exames</p>
-                            <p class="mt-1 text-xs leading-relaxed text-[#424752]">Controle de doses diárias, receitas, crescimento e diário.</p>
-                        </figcaption>
-                    </figure>
-
-                    <figure class="reveal group rounded-3xl border border-[#C2C6D4]/60 bg-[#FFFFFF] p-4 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-md">
-                        <div class="overflow-hidden rounded-2xl border border-[#E1E2EA] bg-[#F9F9FF]">
-                            <img src="/images/app/onboarding_3.jpg" alt="Módulo de notícias e conteúdos confiáveis sobre TEA" class="aspect-[9/17] w-full object-cover object-top transition duration-500 group-hover:scale-[1.02]" loading="lazy" />
-                        </div>
-                        <figcaption class="mt-3.5">
-                            <span class="inline-block rounded-full bg-[#FEF4DC] px-2.5 py-0.5 text-[11px] font-bold text-[#9A5B00]">Conteúdos</span>
-                            <p class="mt-1.5 font-display text-base font-bold text-[#191C21]">Notícias sobre TEA</p>
-                            <p class="mt-1 text-xs leading-relaxed text-[#424752]">Artigos confiáveis sobre tratamentos, direitos e rotina.</p>
-                        </figcaption>
-                    </figure>
-                </div>
             </div>
         </section>
 
-        <!-- Funcionalidades -->
-        <section id="funcionalidades" class="py-16 sm:py-20">
-            <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <!-- ASYMMETRIC BENTO GRID: Interactive Modules -->
+        <section id="rotina" class="py-20 sm:py-28">
+            <div class="mx-auto max-w-6xl px-5 sm:px-8">
                 <div class="reveal max-w-2xl">
-                    <span class="text-xs font-bold uppercase tracking-wider text-[#006A61]">Recursos principais</span>
-                    <h2 class="mt-2 text-2xl font-bold text-[#191C21] sm:text-3xl">
-                        Tudo o que a família precisa no bolso
+                    <span class="font-mono-meta text-xs uppercase tracking-widest text-[#0B4F9C]">Como o app funciona</span>
+                    <h2 class="mt-3 text-3xl font-bold tracking-tight text-[#141923] sm:text-4xl">
+                        Quatro pilares desenhados para a vida real
                     </h2>
                 </div>
 
-                <div class="mt-10 grid gap-5 md:grid-cols-3">
-                    <article class="reveal rounded-2xl border border-[#C2C6D4]/60 bg-[#FFFFFF] p-6 shadow-sm">
-                        <span class="inline-flex rounded-full bg-[#E8F1FC] px-3 py-1 text-xs font-bold text-[#0D5BB5]">Rotina</span>
-                        <h3 class="mt-4 text-lg font-bold text-[#191C21]">Agenda de terapias</h3>
-                        <p class="mt-2 text-sm leading-relaxed text-[#424752]">
-                            Organize fonoaudiologia, TO, psicopedagogia e consultas médicas com notificações no horário certo.
-                        </p>
+                <div class="mt-12 grid gap-6 lg:grid-cols-12">
+                    <!-- Bento 1 (7 cols): Interactive Weekly Therapy Schedule -->
+                    <article class="bento-card reveal flex flex-col justify-between rounded-[28px] border border-[#141923]/[0.08] bg-white p-6 shadow-sm sm:p-8 lg:col-span-7">
+                        <div>
+                            <div class="flex flex-wrap items-center justify-between gap-3">
+                                <span class="rounded-full bg-[#DCEAFF] px-3 py-1 text-xs font-bold text-[#0B4F9C]">Agenda de terapias</span>
+                                <div class="flex gap-1.5" role="tablist" aria-label="Dias da semana">
+                                    <button type="button" data-day="seg" class="day-btn rounded-lg bg-[#0B4F9C] px-2.5 py-1 text-xs font-bold text-white transition">Seg</button>
+                                    <button type="button" data-day="ter" class="day-btn rounded-lg bg-[#F3EFE7] px-2.5 py-1 text-xs font-bold text-[#4B5565] transition hover:bg-[#DCEAFF]">Ter</button>
+                                    <button type="button" data-day="qua" class="day-btn rounded-lg bg-[#F3EFE7] px-2.5 py-1 text-xs font-bold text-[#4B5565] transition hover:bg-[#DCEAFF]">Qua</button>
+                                    <button type="button" data-day="qui" class="day-btn rounded-lg bg-[#F3EFE7] px-2.5 py-1 text-xs font-bold text-[#4B5565] transition hover:bg-[#DCEAFF]">Qui</button>
+                                    <button type="button" data-day="sex" class="day-btn rounded-lg bg-[#F3EFE7] px-2.5 py-1 text-xs font-bold text-[#4B5565] transition hover:bg-[#DCEAFF]">Sex</button>
+                                </div>
+                            </div>
+
+                            <h3 class="mt-5 text-2xl font-bold text-[#141923]">A semana inteira sob controle</h3>
+                            <p class="mt-2 text-sm leading-relaxed text-[#4B5565]">
+                                Cadastre fonoaudiologia, TO, psicologia e consultas médicas. Clique nos dias acima para ver como a agenda se adapta.
+                            </p>
+                        </div>
+
+                        <div id="agenda-list" class="mt-6 space-y-2.5">
+                            <!-- Filled dynamically by script -->
+                        </div>
                     </article>
 
-                    <article class="reveal rounded-2xl border border-[#C2C6D4]/60 bg-[#FFFFFF] p-6 shadow-sm">
-                        <span class="inline-flex rounded-full bg-[#E4F5EC] px-3 py-1 text-xs font-bold text-[#0F7B4F]">Cuidados</span>
-                        <h3 class="mt-4 text-lg font-bold text-[#191C21]">Doses e histórico médico</h3>
-                        <p class="mt-2 text-sm leading-relaxed text-[#424752]">
-                            Marque doses tomadas no dia, registre peso/altura e mantenha alergias e laudos organizados.
-                        </p>
+                    <!-- Bento 2 (5 cols): Child Profile & Allergies -->
+                    <article class="bento-card reveal flex flex-col justify-between rounded-[28px] border border-[#0C6E63]/15 bg-[#D7F2EB]/45 p-6 sm:p-8 lg:col-span-5">
+                        <div>
+                            <span class="rounded-full bg-white/85 px-3 py-1 text-xs font-bold text-[#0C6E63]">Perfil da criança</span>
+                            <h3 class="mt-5 text-2xl font-bold text-[#141923]">Tudo pronto para qualquer consulta</h3>
+                            <p class="mt-2 text-sm leading-relaxed text-[#4B5565]">
+                                Nível de suporte, alergias, medicações em uso e histórico de crescimento em um único cartão seguro.
+                            </p>
+                        </div>
+
+                        <div class="mt-6 rounded-2xl border border-[#0C6E63]/15 bg-white p-4 shadow-xs">
+                            <div class="flex items-center justify-between">
+                                <p class="text-sm font-bold text-[#141923]">Ficha rápida</p>
+                                <span class="font-mono-meta text-[11px] text-[#0C6E63]">Atualizado</span>
+                            </div>
+                            <div class="mt-3 flex flex-wrap gap-2">
+                                <span class="rounded-full bg-[#DCEAFF] px-3 py-1 text-xs font-semibold text-[#0B4F9C]">Suporte Nível 1</span>
+                                <span class="rounded-full bg-[#FBEBD7] px-3 py-1 text-xs font-semibold text-[#A65A17]">Alergia: Corante</span>
+                                <span class="rounded-full bg-[#F3EFE7] px-3 py-1 text-xs font-semibold text-[#4B5565]">Sensível a ruídos</span>
+                            </div>
+                        </div>
                     </article>
 
-                    <article class="reveal rounded-2xl border border-[#C2C6D4]/60 bg-[#FFFFFF] p-6 shadow-sm">
-                        <span class="inline-flex rounded-full bg-[#FEF4DC] px-3 py-1 text-xs font-bold text-[#9A5B00]">Informação</span>
-                        <h3 class="mt-4 text-lg font-bold text-[#191C21]">Guias e notícias sobre TEA</h3>
-                        <p class="mt-2 text-sm leading-relaxed text-[#424752]">
-                            Salve matérias importantes para ler com calma e descubra orientações práticas para o dia a dia.
-                        </p>
+                    <!-- Bento 3 (5 cols): Health, Growth & Diary -->
+                    <article class="bento-card reveal flex flex-col justify-between rounded-[28px] border border-[#A65A17]/15 bg-[#FBEBD7]/50 p-6 sm:p-8 lg:col-span-5">
+                        <div>
+                            <span class="rounded-full bg-white/85 px-3 py-1 text-xs font-bold text-[#A65A17]">Saúde e diário</span>
+                            <h3 class="mt-5 text-2xl font-bold text-[#141923]">Cada avanço registrado com carinho</h3>
+                            <p class="mt-2 text-sm leading-relaxed text-[#4B5565]">
+                                Guarde laudos, receitas, medidas de peso e altura e anote conquistas, crises ou padrões de sono para levar aos terapeutas.
+                            </p>
+                        </div>
+
+                        <div class="mt-6 grid grid-cols-2 gap-3">
+                            <div class="rounded-2xl bg-white/90 p-3.5">
+                                <p class="font-mono-meta text-[11px] text-[#4B5565]">Último marco</p>
+                                <p class="mt-1 text-sm font-bold text-[#141923]">Dormiu a noite toda</p>
+                            </div>
+                            <div class="rounded-2xl bg-white/90 p-3.5">
+                                <p class="font-mono-meta text-[11px] text-[#4B5565]">Exames salvos</p>
+                                <p class="mt-1 text-sm font-bold text-[#141923]">Laudos e receitas</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Bento 4 (7 cols): Editorial Illustration + TEA Content -->
+                    <article class="bento-card reveal grid overflow-hidden rounded-[28px] border border-[#141923]/[0.08] bg-white shadow-sm sm:grid-cols-12 lg:col-span-7">
+                        <div class="flex flex-col justify-between p-6 sm:col-span-6 sm:p-8">
+                            <div>
+                                <span class="rounded-full bg-[#F3EFE7] px-3 py-1 text-xs font-bold text-[#141923]">Notícias e guias TEA</span>
+                                <h3 class="mt-5 text-2xl font-bold text-[#141923]">Acolhimento baseado em ciência</h3>
+                                <p class="mt-2 text-sm leading-relaxed text-[#4B5565]">
+                                    Leia matérias confiáveis sobre comunicação alternativa, direitos das famílias e estratégias práticas para o dia a dia.
+                                </p>
+                            </div>
+                            <p class="mt-6 text-xs font-semibold text-[#0B4F9C]">Salve seus artigos favoritos para consultar quando precisar.</p>
+                        </div>
+                        <div class="relative min-h-[220px] bg-[#FAF8F4] sm:col-span-6">
+                            <img
+                                src="/images/hero-acolher.jpg"
+                                alt="Mãe e filho brincando juntos em um ambiente tranquilo"
+                                class="h-full w-full object-cover"
+                                loading="lazy"
+                            />
+                        </div>
                     </article>
                 </div>
             </div>
         </section>
 
-        <!-- Baixar CTA -->
-        <section id="baixar" class="border-t border-[#C2C6D4]/40 bg-gradient-to-br from-[#004D99] to-[#1565C0] py-14 text-white sm:py-16">
-            <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 px-4 sm:px-6 md:flex-row md:items-center lg:px-8">
-                <div class="max-w-xl">
-                    <span class="inline-block rounded-full bg-white/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#9FF2E5]">
-                        Lançamento em breve
-                    </span>
-                    <h2 class="mt-3 text-2xl font-bold sm:text-3xl">Em breve na Google Play e App Store</h2>
-                    <p class="mt-2 text-sm leading-relaxed text-[#DAE5FF] sm:text-base">
-                        Estamos finalizando os últimos ajustes do Meu Mundo TEA para liberar o download gratuito no Android e iOS.
-                    </p>
-                </div>
+        <!-- CLOSING LAUNCH BAND -->
+        <section id="baixar" class="border-t border-[#141923]/[0.08] bg-[#F3EFE7] py-20 sm:py-24">
+            <div class="mx-auto max-w-4xl px-5 text-center sm:px-8">
+                <span class="reveal font-mono-meta inline-block text-xs uppercase tracking-widest text-[#0B4F9C]">
+                    Lançamento em breve
+                </span>
+                <h2 class="reveal mt-3 text-3xl font-extrabold tracking-tight text-[#141923] sm:text-5xl">
+                    Um respiro na rotina da sua família,
+                    <span class="font-serif-editorial font-normal italic text-[#0B4F9C]">direto no seu celular.</span>
+                </h2>
+                <p class="reveal mx-auto mt-4 max-w-xl text-base leading-relaxed text-[#4B5565]">
+                    Estamos finalizando a publicação do Meu Mundo TEA nas lojas oficiais. Em breve você poderá baixar gratuitamente para Android e iOS.
+                </p>
 
-                <div class="flex flex-wrap gap-3">
+                <div class="reveal mt-9 flex flex-wrap items-center justify-center gap-4">
                     <button
                         type="button"
                         disabled
                         aria-disabled="true"
-                        class="inline-flex min-h-[54px] cursor-not-allowed items-center gap-3 rounded-2xl border border-white/25 bg-white/10 px-5 py-2.5 text-left text-white/90"
+                        class="inline-flex min-h-[58px] cursor-not-allowed items-center gap-3.5 rounded-2xl bg-[#141923] px-6 py-3 text-left text-white/95 opacity-85 shadow-lg shadow-[#141923]/10"
                     >
-                        <svg class="h-6 w-6 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <svg class="h-6 w-6 shrink-0 text-[#D7F2EB]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                             <path d="M3.609 1.814L13.792 12 3.61 22.186a2.37 2.37 0 0 1-.497-1.464V3.278c0-.558.191-1.07.496-1.464zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/>
                         </svg>
                         <div>
-                            <span class="block text-[10px] font-bold uppercase tracking-wider text-[#9FF2E5]">Em breve</span>
-                            <span class="font-display block text-sm font-bold">Google Play</span>
+                            <span class="block text-[10px] font-semibold uppercase tracking-widest text-white/60">Em breve no</span>
+                            <span class="block text-[15px] font-bold leading-tight">Google Play</span>
                         </div>
                     </button>
 
@@ -456,14 +494,14 @@
                         type="button"
                         disabled
                         aria-disabled="true"
-                        class="inline-flex min-h-[54px] cursor-not-allowed items-center gap-3 rounded-2xl border border-white/25 bg-white/10 px-5 py-2.5 text-left text-white/90"
+                        class="inline-flex min-h-[58px] cursor-not-allowed items-center gap-3.5 rounded-2xl border border-[#141923]/15 bg-white px-6 py-3 text-left text-[#141923] opacity-85 shadow-sm"
                     >
-                        <svg class="h-6 w-6 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <svg class="h-6 w-6 shrink-0 text-[#141923]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                             <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.67-.81 1.12-1.94 1-3.08-.96.04-2.13.64-2.82 1.45-.61.71-1.15 1.86-1 2.97 1.07.08 2.15-.53 2.82-1.34z"/>
                         </svg>
                         <div>
-                            <span class="block text-[10px] font-bold uppercase tracking-wider text-[#9FF2E5]">Em breve</span>
-                            <span class="font-display block text-sm font-bold">App Store</span>
+                            <span class="block text-[10px] font-semibold uppercase tracking-widest text-[#4B5565]">Em breve na</span>
+                            <span class="block text-[15px] font-bold leading-tight">App Store</span>
                         </div>
                     </button>
                 </div>
@@ -471,123 +509,147 @@
         </section>
     </main>
 
-    <!-- Footer -->
-    <footer class="border-t border-[#C2C6D4]/50 bg-[#F9F9FF] py-8">
-        <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-xs text-[#424752] sm:flex-row sm:px-6 lg:px-8">
-            <p><strong class="text-[#191C21]">Meu Mundo TEA</strong> • Plataforma de apoio às famílias</p>
-            <div class="flex items-center gap-4">
-                <a href="/up" class="font-bold text-[#0F7B4F] hover:underline">Status da API</a>
-                <a href="/docs/api" class="font-bold text-[#004D99] hover:underline">Documentação da API</a>
+    <!-- Minimal Footer -->
+    <footer class="border-t border-[#141923]/[0.08] bg-[#FAF8F4] py-8">
+        <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 text-xs text-[#4B5565] sm:flex-row sm:px-8">
+            <p><strong class="font-bold text-[#141923]">Meu Mundo TEA</strong> • Feito com cuidado para famílias no espectro autista</p>
+            <div class="flex items-center gap-5">
+                <a href="/up" class="font-semibold text-[#0C6E63] hover:underline">Status da API</a>
+                <a href="/docs/api" class="font-semibold text-[#0B4F9C] hover:underline">Documentação da API</a>
             </div>
         </div>
     </footer>
 
     <script>
         (function () {
-            // Scroll reveal
-            const revealEls = document.querySelectorAll('.reveal');
+            // 1. Scroll Reveal
+            const reveals = document.querySelectorAll('.reveal');
             if ('IntersectionObserver' in window) {
-                const observer = new IntersectionObserver((entries) => {
+                const io = new IntersectionObserver((entries) => {
                     entries.forEach((entry) => {
                         if (entry.isIntersecting) {
                             entry.target.classList.add('is-visible');
-                            observer.unobserve(entry.target);
+                            io.unobserve(entry.target);
                         }
                     });
                 }, { threshold: 0.12 });
-                revealEls.forEach((el) => observer.observe(el));
+                reveals.forEach((el) => io.observe(el));
             } else {
-                revealEls.forEach((el) => el.classList.add('is-visible'));
+                reveals.forEach((el) => el.classList.add('is-visible'));
             }
 
-            // Interactive App Tour
-            const slides = [
-                {
-                    src: '/images/app/inicio_1.jpg',
-                    alt: 'Tela inicial do aplicativo Meu Mundo TEA',
-                    step: '1 / 4 • Tela Inicial',
-                    title: 'Painel Diário (Início)',
-                    desc: 'Visão rápida das próximas terapias, doses do dia e atalhos essenciais.'
-                },
-                {
-                    src: '/images/app/agenda_1.jpg',
-                    alt: 'Tela de agenda de terapias do Meu Mundo TEA',
-                    step: '2 / 4 • Agenda',
-                    title: 'Agenda e Lembretes',
-                    desc: 'Organize terapias e consultas com lembretes tranquilos antes de cada horário.'
-                },
-                {
-                    src: '/images/app/onboarding_2.jpg',
-                    alt: 'Tela de saúde e evolução do Meu Mundo TEA',
-                    step: '3 / 4 • Saúde',
-                    title: 'Saúde e Evolução',
-                    desc: 'Acompanhe medicações, exames, crescimento e registros no diário.'
-                },
-                {
-                    src: '/images/app/onboarding_3.jpg',
-                    alt: 'Tela de notícias e dicas sobre TEA',
-                    step: '4 / 4 • Notícias TEA',
-                    title: 'Conteúdos Confiáveis',
-                    desc: 'Artigos práticos sobre tratamentos, direitos e rotina no espectro autista.'
-                }
-            ];
+            // 2. Interactive Medication Doses in Hero
+            const doseButtons = document.querySelectorAll('[data-dose-btn]');
+            const doseCounter = document.getElementById('dose-counter');
 
-            const imgEl = document.getElementById('hero-phone-img');
-            const stepEl = document.getElementById('tour-step-label');
-            const titleEl = document.getElementById('tour-caption-title');
-            const descEl = document.getElementById('tour-caption-desc');
-            const progressEl = document.getElementById('tour-progress-bar');
-            const tabs = document.querySelectorAll('.tour-tab');
-
-            let current = 0;
-            let timer = null;
-
-            function setSlide(index) {
-                current = index;
-                const item = slides[index];
-
-                imgEl.style.opacity = '0.25';
-                imgEl.style.transform = 'scale(0.985)';
-                setTimeout(() => {
-                    imgEl.src = item.src;
-                    imgEl.alt = item.alt;
-                    imgEl.style.opacity = '1';
-                    imgEl.style.transform = 'scale(1)';
-                }, 160);
-
-                stepEl.textContent = item.step;
-                titleEl.textContent = item.title;
-                descEl.textContent = item.desc;
-
-                tabs.forEach((tab, idx) => {
-                    if (idx === index) {
-                        tab.className = 'tour-tab rounded-xl px-3 py-2 text-left text-xs font-bold transition bg-[#004D99] text-white shadow-sm';
-                    } else {
-                        tab.className = 'tour-tab rounded-xl px-3 py-2 text-left text-xs font-bold transition bg-[#F2F3FB] text-[#424752] hover:bg-[#E8F1FC] hover:text-[#0D5BB5]';
-                    }
+            function updateDoseCounter() {
+                let checked = 0;
+                doseButtons.forEach((btn) => {
+                    if (btn.getAttribute('data-checked') === 'true') checked++;
                 });
-
-                progressEl.classList.remove('tour-progress-active');
-                void progressEl.offsetWidth;
-                progressEl.classList.add('tour-progress-active');
+                doseCounter.textContent = checked + ' de ' + doseButtons.length + ' tomadas';
             }
 
-            function startAutoTour() {
-                clearInterval(timer);
-                timer = setInterval(() => {
-                    setSlide((current + 1) % slides.length);
-                }, 4500);
-            }
+            doseButtons.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const isChecked = btn.getAttribute('data-checked') === 'true';
+                    const next = !isChecked;
+                    btn.setAttribute('data-checked', String(next));
 
-            tabs.forEach((tab) => {
-                tab.addEventListener('click', () => {
-                    const idx = Number(tab.getAttribute('data-tour-index'));
-                    setSlide(idx);
-                    startAutoTour();
+                    const circle = btn.querySelector('.dose-check');
+                    const badge = btn.querySelector('.dose-badge');
+
+                    if (next) {
+                        btn.className = 'dose-item flex w-full items-center justify-between rounded-2xl border border-[#0C6E63]/25 bg-[#D7F2EB]/45 px-4 py-3 text-left transition hover:bg-[#D7F2EB]/70';
+                        circle.className = 'dose-check flex h-6 w-6 items-center justify-center rounded-full bg-[#0C6E63] text-white transition';
+                        badge.className = 'dose-badge rounded-full bg-[#0C6E63]/15 px-2.5 py-0.5 text-[11px] font-bold text-[#0C6E63]';
+                        badge.textContent = 'Tomada';
+                    } else {
+                        btn.className = 'dose-item flex w-full items-center justify-between rounded-2xl border border-[#141923]/10 bg-[#FAF8F4] px-4 py-3 text-left transition hover:border-[#0B4F9C]/35 hover:bg-[#DCEAFF]/30';
+                        circle.className = 'dose-check flex h-6 w-6 items-center justify-center rounded-full border-2 border-[#141923]/25 bg-white text-transparent transition';
+                        badge.className = 'dose-badge rounded-full bg-[#FBEBD7] px-2.5 py-0.5 text-[11px] font-bold text-[#A65A17]';
+                        badge.textContent = 'Pendente';
+                    }
+                    updateDoseCounter();
                 });
             });
 
-            startAutoTour();
+            // 3. Interactive Mood Check-in
+            const moodChips = document.querySelectorAll('.mood-chip');
+            const moodFeedback = document.getElementById('mood-feedback');
+
+            moodChips.forEach((chip) => {
+                chip.addEventListener('click', () => {
+                    const mood = chip.getAttribute('data-mood');
+                    moodFeedback.textContent = 'Registrado: ' + mood;
+                    moodChips.forEach((c) => {
+                        if (c === chip) {
+                            c.className = 'mood-chip rounded-full bg-[#0B4F9C] px-3.5 py-1.5 text-xs font-semibold text-white transition';
+                        } else {
+                            c.className = 'mood-chip rounded-full bg-[#F3EFE7] px-3.5 py-1.5 text-xs font-semibold text-[#4B5565] transition hover:bg-[#DCEAFF] hover:text-[#0B4F9C]';
+                        }
+                    });
+                });
+            });
+
+            // 4. Interactive Weekly Schedule in Bento Card
+            const schedules = {
+                seg: [
+                    { time: '09:30', title: 'Fonoaudiologia', place: 'Clínica Acolher • Sala 2', tag: 'Terapia' },
+                    { time: '15:00', title: 'Psicologia ABA', place: 'Espaço Crescer', tag: 'Terapia' }
+                ],
+                ter: [
+                    { time: '14:30', title: 'Terapia Ocupacional', place: 'Integração Sensorial', tag: 'Terapia' },
+                    { time: '17:30', title: 'Natação adaptada', place: 'Academia Vida', tag: 'Atividade' }
+                ],
+                qua: [
+                    { time: '10:00', title: 'Neuropediatra (Retorno)', place: 'Dr. Marcos Lima', tag: 'Consulta' },
+                    { time: '15:30', title: 'Fonoaudiologia', place: 'Clínica Acolher • Sala 2', tag: 'Terapia' }
+                ],
+                qui: [
+                    { time: '14:00', title: 'Psicopedagogia', place: 'Apoio escolar e rotina', tag: 'Terapia' },
+                    { time: '16:30', title: 'Musicoterapia', place: 'Estúdio Som & Calma', tag: 'Atividade' }
+                ],
+                sex: [
+                    { time: '09:00', title: 'Terapia Ocupacional', place: 'Integração Sensorial', tag: 'Terapia' },
+                    { time: '16:00', title: 'Revisão semanal no diário', place: 'Compartilhar com a equipe', tag: 'Rotina' }
+                ]
+            };
+
+            const agendaList = document.getElementById('agenda-list');
+            const dayBtns = document.querySelectorAll('.day-btn');
+
+            function renderDay(dayKey) {
+                const items = schedules[dayKey] || [];
+                agendaList.innerHTML = items.map((item) => `
+                    <div class="flex items-center justify-between rounded-2xl border border-[#141923]/[0.07] bg-[#FAF8F4] px-4 py-3">
+                        <div class="flex items-center gap-3.5">
+                            <span class="font-mono-meta rounded-xl bg-white px-2.5 py-1 text-xs font-semibold text-[#0B4F9C] shadow-xs">${item.time}</span>
+                            <div>
+                                <p class="text-sm font-bold text-[#141923]">${item.title}</p>
+                                <p class="text-xs text-[#4B5565]">${item.place}</p>
+                            </div>
+                        </div>
+                        <span class="hidden rounded-full bg-[#DCEAFF]/70 px-2.5 py-0.5 text-[11px] font-semibold text-[#0B4F9C] sm:inline-block">${item.tag}</span>
+                    </div>
+                `).join('');
+            }
+
+            dayBtns.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const key = btn.getAttribute('data-day');
+                    dayBtns.forEach((b) => {
+                        if (b === btn) {
+                            b.className = 'day-btn rounded-lg bg-[#0B4F9C] px-2.5 py-1 text-xs font-bold text-white transition';
+                        } else {
+                            b.className = 'day-btn rounded-lg bg-[#F3EFE7] px-2.5 py-1 text-xs font-bold text-[#4B5565] transition hover:bg-[#DCEAFF]';
+                        }
+                    });
+                    renderDay(key);
+                });
+            });
+
+            renderDay('seg');
         })();
     </script>
 </body>
