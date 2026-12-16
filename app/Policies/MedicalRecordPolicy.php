@@ -9,11 +9,11 @@ class MedicalRecordPolicy
 {
     public function view(User $user, MedicalRecord $medicalRecord): bool
     {
-        return $medicalRecord->child->user_id === $user->id;
+        return (string) $medicalRecord->child->user_id === (string) $user->id;
     }
 
     public function delete(User $user, MedicalRecord $medicalRecord): bool
     {
-        return $medicalRecord->child->user_id === $user->id;
+        return (string) $medicalRecord->child->user_id === (string) $user->id;
     }
 }

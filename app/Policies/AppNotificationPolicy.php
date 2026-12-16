@@ -9,11 +9,11 @@ class AppNotificationPolicy
 {
     public function view(User $user, AppNotification $notification): bool
     {
-        return $notification->user_id === $user->id;
+        return (string) $notification->user_id === (string) $user->id;
     }
 
     public function update(User $user, AppNotification $notification): bool
     {
-        return $notification->user_id === $user->id;
+        return (string) $notification->user_id === (string) $user->id;
     }
 }

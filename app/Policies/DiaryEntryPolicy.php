@@ -9,16 +9,16 @@ class DiaryEntryPolicy
 {
     public function view(User $user, DiaryEntry $diaryEntry): bool
     {
-        return $diaryEntry->child->user_id === $user->id;
+        return (string) $diaryEntry->child->user_id === (string) $user->id;
     }
 
     public function update(User $user, DiaryEntry $diaryEntry): bool
     {
-        return $diaryEntry->child->user_id === $user->id;
+        return (string) $diaryEntry->child->user_id === (string) $user->id;
     }
 
     public function delete(User $user, DiaryEntry $diaryEntry): bool
     {
-        return $diaryEntry->child->user_id === $user->id;
+        return (string) $diaryEntry->child->user_id === (string) $user->id;
     }
 }

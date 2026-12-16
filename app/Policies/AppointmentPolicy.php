@@ -9,16 +9,16 @@ class AppointmentPolicy
 {
     public function view(User $user, Appointment $appointment): bool
     {
-        return $appointment->child->user_id === $user->id;
+        return (string) $appointment->child->user_id === (string) $user->id;
     }
 
     public function update(User $user, Appointment $appointment): bool
     {
-        return $appointment->child->user_id === $user->id;
+        return (string) $appointment->child->user_id === (string) $user->id;
     }
 
     public function delete(User $user, Appointment $appointment): bool
     {
-        return $appointment->child->user_id === $user->id;
+        return (string) $appointment->child->user_id === (string) $user->id;
     }
 }

@@ -9,16 +9,16 @@ class ChildPolicy
 {
     public function view(User $user, Child $child): bool
     {
-        return $child->user_id === $user->id;
+        return (string) $child->user_id === (string) $user->id;
     }
 
     public function update(User $user, Child $child): bool
     {
-        return $child->user_id === $user->id;
+        return (string) $child->user_id === (string) $user->id;
     }
 
     public function delete(User $user, Child $child): bool
     {
-        return $child->user_id === $user->id;
+        return (string) $child->user_id === (string) $user->id;
     }
 }
