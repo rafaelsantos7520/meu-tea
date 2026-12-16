@@ -2,6 +2,8 @@
 
 namespace App\Services;
 
+use App\Models\Child;
+use App\Models\User;
 use Closure;
 use Illuminate\Support\Facades\Cache;
 
@@ -29,6 +31,12 @@ class AppCache
     public static function invalidateUser(int $userId): void
     {
         Cache::forever("v:user:{$userId}", self::userVersion($userId) + 1);
+    }
+
+    public static function invalidateArticles(): void
+    {
+        User::query()->pluck('id')->each(fn (int $id) => self::invalidateUser($id));
+        Child::query()->pluck('id')->each(fn (int $id) => self::invalidateChild($id));
     }
 
     /**
